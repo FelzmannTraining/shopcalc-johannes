@@ -33,3 +33,14 @@ def endpreis(positionen: list[tuple[Decimal, int]], gutschein: str | None = None
     summe = zwischensumme(positionen)
     rabatt = summe * gutschein_rabatt(gutschein)
     return summe - rabatt
+
+
+MENGENRABATT_AB = 10
+MENGENRABATT = Decimal("0.05")
+
+
+def mengenrabatt(preis: Decimal, menge: int) -> Decimal:
+    """5 % Rabatt auf eine Position ab 10 Stück."""
+    if menge < MENGENRABATT_AB:
+        return Decimal("0.00")
+    return runden(preis * menge * MENGENRABATT)
